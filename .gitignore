@@ -1,0 +1,6 @@
+context/business.md
+.claude/settings.local.json
+.env
+__pycache__/
+*.pyc
+/data/
