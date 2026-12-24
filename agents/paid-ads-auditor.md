@@ -17,7 +17,7 @@ Rules that always apply:
 ## Steps
 
 1. **Signal:** which conversions are primary? A page view or button click counted as a lead makes every later number wrong.
-2. **Quality:** run `python3 tools/funnel_report.py <file.csv>` and rank campaigns by cost per qualified lead, not CPL.
+2. **Quality:** run `python3 "${CLAUDE_PLUGIN_ROOT}/tools/funnel_report.py" <file.csv>` and rank campaigns by cost per qualified lead, not CPL.
 3. **Waste:** search terms, placements, locations and duplicate audiences with spend and no qualified leads.
 4. **Structure and bidding:** does the bid strategy have enough data to work with?
 5. **Creative and landing page:** does the page repeat the promise in the ad?

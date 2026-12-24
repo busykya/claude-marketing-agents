@@ -1,0 +1,16 @@
+{
+  "name": "busykya-marketing",
+  "description": "Marketing agents for Claude Code by Prabhat Malviya",
+  "owner": {
+    "name": "Prabhat Malviya",
+    "url": "https://github.com/busykya"
+  },
+  "plugins": [
+    {
+      "name": "growth-agents",
+      "source": "./",
+      "description": "10 free Claude Code agents for marketing: Google Ads and Meta Ads audits, SEO and AI search, lead generation, lead scoring, cold outreach, content and reporting.",
+      "category": "marketing"
+    }
+  ]
+}

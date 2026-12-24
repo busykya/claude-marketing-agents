@@ -1,3 +1,4 @@
+import json
 import pathlib
 import re
 import sys
@@ -46,7 +47,7 @@ class Funnel(unittest.TestCase):
 
 class Agents(unittest.TestCase):
     def test_definitions(self):
-        files = sorted((ROOT / ".claude" / "agents").glob("*.md"))
+        files = sorted((ROOT / "agents").glob("*.md"))
         self.assertEqual(len(files), 10)
         for path in files:
             with self.subTest(path.name):
@@ -55,6 +56,12 @@ class Agents(unittest.TestCase):
                 self.assertEqual(fields["name"], path.stem)
                 self.assertNotIn(": ", fields["description"])
                 self.assertLessEqual(set(fields["tools"].split(", ")), KNOWN_TOOLS)
+
+    def test_plugin_manifests(self):
+        folder = ROOT / ".claude-plugin"
+        plugin = json.loads((folder / "plugin.json").read_text(encoding="utf-8"))
+        market = json.loads((folder / "marketplace.json").read_text(encoding="utf-8"))
+        self.assertEqual(plugin["name"], market["plugins"][0]["name"])
 
 
 if __name__ == "__main__":

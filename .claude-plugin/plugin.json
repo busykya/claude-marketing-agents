@@ -1,0 +1,25 @@
+{
+  "name": "growth-agents",
+  "displayName": "Growth Agents for Marketing",
+  "version": "1.0.0",
+  "description": "10 free Claude Code agents for marketing: Google Ads and Meta Ads audits, SEO and AI search, lead generation, lead scoring, cold outreach, content and reporting.",
+  "author": {
+    "name": "Prabhat Malviya",
+    "url": "https://github.com/busykya"
+  },
+  "homepage": "https://busykya.github.io/claude-marketing-agents/",
+  "repository": "https://github.com/busykya/claude-marketing-agents",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "marketing",
+    "google-ads",
+    "meta-ads",
+    "seo",
+    "lead-generation",
+    "ai-agents",
+    "subagents",
+    "generative-engine-optimization",
+    "marketing-automation"
+  ]
+}

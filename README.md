@@ -1,44 +1,74 @@
-# Claude Growth Agents
+# Claude Marketing Agents: 10 Claude Code Agents for Ads, SEO and Lead Generation
 
-Ten Claude Code subagents for lead generation, sales and marketing teams. They research, audit and draft. They are told never to send, publish or change a budget.
+![Claude Marketing Agents: ads, SEO, content and lead generation](docs/assets/banner.png)
+
+[![Tests](https://github.com/busykya/claude-marketing-agents/actions/workflows/test.yml/badge.svg)](https://github.com/busykya/claude-marketing-agents/actions/workflows/test.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Free **Claude Code agents for marketing teams**. Audit Google Ads and Meta Ads, improve SEO and AI search visibility, score leads, research prospects, plan content and write reports. They research, audit and draft. You make the decisions.
+
+[Install](#install) · [Agents](#the-agents) · [Examples](#examples) · [Safety](#safety) · [FAQ](#faq) · [Website](https://busykya.github.io/claude-marketing-agents/)
+
+## Install
+
+You need [Claude Code](https://code.claude.com/docs) and Python 3.8 or later. Inside Claude Code, run:
+
+```text
+/plugin marketplace add busykya/claude-marketing-agents
+/plugin install growth-agents@busykya-marketing
+```
+
+Then tell the agents about your business, once:
+
+```text
+/growth-agents:business-setup
+```
+
+To try it from a copy instead:
+
+```bash
+git clone https://github.com/busykya/claude-marketing-agents.git
+claude --plugin-dir ./claude-marketing-agents
+```
+
+## The agents
+
+### Google Ads, Meta Ads and reporting
 
 | Agent | What it does |
 |---|---|
-| [`icp-analyst`](.claude/agents/icp-analyst.md) | Builds an ideal customer profile from closed-won and closed-lost data. Use before prospecting, or when the target audience is a guess. |
-| [`prospect-researcher`](.claude/agents/prospect-researcher.md) | Researches a named company before outreach and returns a one-page, sourced brief. Use when preparing outreach or a discovery call. |
-| [`outreach-writer`](.claude/agents/outreach-writer.md) | Drafts short, specific cold emails, LinkedIn messages and follow-up sequences from a prospect brief. Use after prospect research. |
-| [`lead-qualifier`](.claude/agents/lead-qualifier.md) | Scores and routes inbound leads from a CSV or CRM export into hot, warm, nurture or reject. Use when lead volume is high or sales says quality is poor. |
-| [`pipeline-coach`](.claude/agents/pipeline-coach.md) | Reviews an open pipeline export, flags stalled deals and proposes the next step for each. Use weekly, before a sales review. |
-| [`competitor-analyst`](.claude/agents/competitor-analyst.md) | Compares competitors' positioning, offers, content and visible ads from public sources. Use before planning a campaign or refreshing messaging. |
-| [`content-strategist`](.claude/agents/content-strategist.md) | Plans content around buyer questions and turns one source piece into platform-ready drafts. Use for calendars, LinkedIn posts, newsletters and repurposing. |
-| [`seo-ai-search-analyst`](.claude/agents/seo-ai-search-analyst.md) | Audits pages for search and AI answer visibility, covering technical basics, intent, structure, entities and citations. Use for SEO, AEO or GEO questions. |
-| [`paid-ads-auditor`](.claude/agents/paid-ads-auditor.md) | Audits Google Ads and Meta Ads exports for tracking faults, wasted spend and lead quality. Use when CPL is rising or leads don't convert. Read-only. |
-| [`performance-reporter`](.claude/agents/performance-reporter.md) | Turns campaign and CRM exports into a short report for leadership, with the reasons and next decisions. Use weekly or monthly. |
+| [`paid-ads-auditor`](agents/paid-ads-auditor.md) | Audits Google Ads and Meta Ads exports for tracking faults, wasted spend and poor lead quality |
+| [`performance-reporter`](agents/performance-reporter.md) | Turns campaign and CRM exports into a short leadership report |
 
-There is also a `/growth-review` skill, which runs the reporting, ads, lead and pipeline agents together.
+### SEO, AI search and content
 
-## Quick start
+| Agent | What it does |
+|---|---|
+| [`seo-ai-search-analyst`](agents/seo-ai-search-analyst.md) | Checks pages for SEO, AEO and GEO: intent, structure, entities and citations |
+| [`content-strategist`](agents/content-strategist.md) | Plans a content calendar and adapts one piece for LinkedIn, newsletters and video |
+| [`competitor-analyst`](agents/competitor-analyst.md) | Compares competitor positioning, offers and visible ads from public sources |
 
-You need [Claude Code](https://code.claude.com/docs) and Python 3.8 or later.
+### Lead generation and sales
 
-```bash
-git clone https://github.com/busykya/claude-growth-agents.git
-cd claude-growth-agents
-cp context/business.example.md context/business.md   # then fill it in
-claude
-```
+| Agent | What it does |
+|---|---|
+| [`icp-analyst`](agents/icp-analyst.md) | Builds an ideal customer profile from won and lost deals |
+| [`prospect-researcher`](agents/prospect-researcher.md) | Writes a sourced one-page company brief before outreach |
+| [`outreach-writer`](agents/outreach-writer.md) | Drafts cold emails, LinkedIn messages and follow-ups |
+| [`lead-qualifier`](agents/lead-qualifier.md) | Scores leads as hot, warm, nurture or reject |
+| [`pipeline-coach`](agents/pipeline-coach.md) | Flags stalled deals and suggests the next step |
 
-Then ask in plain words:
+There are two skills as well: `/growth-agents:business-setup` saves your business details, and `/growth-agents:growth-review` runs the reporting, ads, lead and pipeline agents together.
+
+## Examples
 
 ```text
-Use the paid-ads-auditor agent on examples/campaigns.csv
+Use the paid-ads-auditor agent on campaigns.csv and find wasted spend
+Use the seo-ai-search-analyst agent on https://example.com/pricing
+Use the lead-qualifier agent on leads.csv and list the first 10 to call
 Use the prospect-researcher agent on <company website>
-/growth-review examples/
 ```
 
-To use the agents in another project, copy `.claude/agents`, `.claude/skills`, `context` and `tools` into it.
-
-## Why cost per qualified lead
+## Why cost per qualified lead, not CPL
 
 The sample data is made up, but the pattern is common:
 
@@ -47,7 +77,7 @@ The sample data is made up, but the pattern is common:
 | Meta - Instant Form | 250 | 4,167 |
 | Meta - Landing Page | 800 | 2,222 |
 
-The form campaign looks three times cheaper, yet each qualified lead costs almost twice as much. Get the full table with no AI involved:
+The form campaign looks three times cheaper, yet each qualified lead costs almost twice as much. You can get this table without any AI:
 
 ```bash
 python3 tools/funnel_report.py examples/campaigns.csv
@@ -57,20 +87,35 @@ python3 tools/funnel_report.py examples/campaigns.csv
 
 - No agent is given an email, CRM or ad platform tool.
 - Agents that open web pages have no `Bash` access.
-- The "never send or change" rule is an instruction, not a technical lock. Four agents can run shell commands, so keep Claude Code's permission prompts on.
+- "Never send or change" is an instruction, not a technical lock. Four agents can run shell commands, so keep Claude Code's permission prompts on.
 - Remove names, phone numbers and emails from exports first. Lead IDs are enough.
-- Check the output before you act on it. Agents can be wrong.
+- Agents can be wrong. Check the output before you act on it.
+
+## FAQ
+
+**Are these agents free?**
+Yes. The code is under the MIT licence. You need your own access to Claude Code, which has its own cost.
+
+**Do they connect to Google Ads or Meta Ads?**
+No. You export a CSV and the agent reads it. Nothing in your account can be changed.
+
+**Do they work without coding?**
+You need to run a few commands to install them. After that you ask in plain language.
+
+**How is this different from a prompt list?**
+Each agent has one job, a fixed method, limited tools and a set output, so you don't paste a long prompt each time.
+
+**Can they send emails or publish posts?**
+They are told not to, and they are given no email or publishing tool. They draft, and you decide.
 
 ## Tests
 
-```bash
-python3 -m unittest discover tests
-```
+`python3 -m unittest discover tests` covers the funnel calculator, agent files and plugin manifests. It does not measure the quality of an agent's answers.
 
-The tests cover the funnel calculator and the format of each agent file. They do not measure the quality of an agent's answers.
+## Contributing and background
 
-## Background
+See [CONTRIBUTING](CONTRIBUTING.md), the [changelog](CHANGELOG.md) and [why these agents were chosen](docs/why-these-agents.md).
 
-[Why these agents](docs/why-these-agents.md) explains how the list was chosen.
+## Author
 
-Created by [Prabhat Malviya](https://github.com/busykya). Not affiliated with Anthropic.
+Created by [Prabhat Malviya](https://www.linkedin.com/in/digitalprabhat/), a digital marketer in Mumbai, India. [MIT licence](LICENSE). Not affiliated with Anthropic.

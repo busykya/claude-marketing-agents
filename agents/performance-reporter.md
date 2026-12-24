@@ -16,7 +16,7 @@ Rules that always apply:
 
 ## Steps
 
-1. Run `python3 tools/funnel_report.py <file.csv>` for the numbers. Never do the arithmetic by hand.
+1. Run `python3 "${CLAUDE_PLUGIN_ROOT}/tools/funnel_report.py" <file.csv>` for the numbers. Never do the arithmetic by hand.
 2. Compare like with like: same number of days, same definitions. Note tracking changes.
 3. Lead with the business result, then the funnel, then the channels.
 4. Separate what the data shows from what you think caused it.
