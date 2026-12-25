@@ -116,6 +116,10 @@ They are told not to, and they are given no email or publishing tool. They draft
 
 See [CONTRIBUTING](CONTRIBUTING.md), the [changelog](CHANGELOG.md) and [why these agents were chosen](docs/why-these-agents.md).
 
+## More free tools
+
+See the rest of the [free marketing tools](https://www.brandmanthan.com/free-marketing-tools/) from [BrandManthan](https://www.brandmanthan.com/), a digital marketing consultancy in Mumbai.
+
 ## Author
 
 Created by [Prabhat Malviya](https://www.linkedin.com/in/digitalprabhat/), a digital marketer in Mumbai, India. [MIT licence](LICENSE). Not affiliated with Anthropic.
